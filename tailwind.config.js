@@ -10,6 +10,22 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
+      colors: {
+        // Brand accent — warm "safelight" amber. Pairs with neutral-900 ink for
+        // a premium, camera-body aesthetic.
+        brand: {
+          50: '#FFFBEB',
+          100: '#FEF3C7',
+          200: '#FDE68A',
+          300: '#FCD34D',
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
+          700: '#B45309',
+          800: '#92400E',
+          900: '#78350F',
+        },
+      },
       fontFamily: {
         // App font: Outfit. The utility NAMES are font-agnostic (font-sans,
         // font-sans-medium, …) so swapping the app font only means changing the

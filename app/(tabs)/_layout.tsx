@@ -1,29 +1,75 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { FontAwesome } from '@expo/vector-icons';
-import React from 'react';
 
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
-import { FONT_MEDIUM, FONT_SEMIBOLD } from '@/constants/fonts';
+import { FONT_MEDIUM } from '@/constants/fonts';
 
-// Single starter tab. Add more <Tabs.Screen> entries (one per file you create in
-// this (tabs) folder) for each top-level destination your app needs.
+/**
+ * Three-tab navigator for signed-in members:
+ *   • Matériel — browse the club's equipment catalog
+ *   • Prêts    — track active loans and return gear
+ *   • Profil   — view profile and sign out
+ * Icons use Ionicons; labels are French. The bar is headerless (each screen
+ * renders its own branded header via <Screen>).
+ */
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        tabBarLabelStyle: { fontFamily: FONT_MEDIUM },
-        headerTitleStyle: { fontFamily: FONT_SEMIBOLD },
+        tabBarActiveTintColor: '#171717',
+        tabBarInactiveTintColor: '#A3A3A3',
+        tabBarLabelStyle: {
+          fontFamily: FONT_MEDIUM,
+          fontSize: 12,
+          marginTop: 2,
+        },
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#F5F5F5',
+          borderTopWidth: 1,
+          height: 60,
+          paddingBottom: 8,
+          paddingTop: 6,
+        },
         headerShown: false,
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <FontAwesome name="home" size={28} color={color} />,
+          title: 'Matériel',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'camera' : 'camera-outline'}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="loans"
+        options={{
+          title: 'Prêts',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'swap-horizontal' : 'swap-horizontal-outline'}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profil',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'person' : 'person-outline'}
+              size={size}
+              color={color}
+            />
+          ),
         }}
       />
     </Tabs>
